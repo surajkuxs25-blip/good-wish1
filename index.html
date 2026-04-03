@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome 💖</title>
+
+<style>
+body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-family:Arial;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0c4);
+    overflow:hidden;
+}
+
+/* Title */
+h1 {
+    color:white;
+    font-size:45px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {text-shadow:0 0 10px white;}
+    to {text-shadow:0 0 30px pink;}
+}
+
+/* Button */
+button {
+    margin-top:20px;
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#ff4e8a;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    transform:scale(1.1);
+    box-shadow:0 0 20px pink;
+}
+
+/* Particles */
+.dot {
+    position:fixed;
+    width:5px;
+    height:5px;
+    background:white;
+    border-radius:50%;
+    animation:float 6s linear infinite;
+}
+@keyframes float {
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎂 Happy Birthday Pari 💖</h1>
+<p style="color:white;">A special surprise is waiting 🎁</p>
+
+<button onclick="go()">Start Celebration 🎉</button>
+
+<script>
+function go(){
+    window.location.href="surprise.html";
+}
+
+// particles
+setInterval(()=>{
+ let d=document.createElement("div");
+ d.className="dot";
+ d.style.left=Math.random()*100+"vw";
+ document.body.appendChild(d);
+ setTimeout(()=>d.remove(),6000);
+},200);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Pari 💖</title>
+
+<style>
+body {
+    margin:0;
+    text-align:center;
+    font-family:Arial;
+    background:linear-gradient(135deg,#ff9a9e,#fecfef);
+    overflow-x:hidden;
+}
+
+/* ⭐ Stars */
+.star {
+    position:fixed;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:blink 2s infinite alternate;
+}
+@keyframes blink {
+    from {opacity:0.2;}
+    to {opacity:1;}
+}
+
+/* 💖 Floating Pari text */
+.pariText {
+    position:fixed;
+    color:white;
+    font-size:20px;
+    opacity:0.2;
+    animation:floatText 8s linear infinite;
+}
+@keyframes floatText {
+    0% {transform:translateY(100vh);}
+    100% {transform:translateY(-10vh);}
+}
+
+/* Title */
+h1 {
+    color:white;
+    margin-top:40px;
+    font-size:40px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {text-shadow:0 0 10px white;}
+    to {text-shadow:0 0 30px pink;}
+}
+
+/* Message */
+#msg {
+    color:white;
+    font-size:24px;
+    margin-top:40px;
+    padding:0 30px;
+    line-height:1.6;
+}
+
+/* Button */
+button {
+    margin-top:30px;
+    padding:14px 30px;
+    background:#ff4e8a;
+    border:none;
+    border-radius:30px;
+    color:white;
+    cursor:pointer;
+    font-size:18px;
+}
+
+/* Popup */
+#popup {
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:20px;
+    display:none;
+    color:white;
+}
+
+/* Sections */
+.section {
+    margin-top:100px;
+    color:white;
+    padding:20px;
+    font-size:20px;
+}
+
+/* Cake (optional feel only) */
+.cake {
+    font-size:60px;
+    margin-top:80px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-20px);}
+    100%{transform:translateY(0);}
+}
+
+/* Hearts */
+.heart {
+    position:fixed;
+    animation:float 5s linear infinite;
+}
+@keyframes float {
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+
+/* Confetti */
+.confetti {
+    position:fixed;
+    width:10px;
+    height:10px;
+    background:yellow;
+    animation:fall 3s linear;
+}
+@keyframes fall {
+    from{transform:translateY(-10vh);}
+    to{transform:translateY(100vh);}
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>💖 Pari 💖</h1>
+
+<p id="msg"></p>
+
+<button onclick="showLove()">💌 Tap for a message</button>
+
+<!-- Popup -->
+<div id="popup">
+<h2>💖 Just for You 💖</h2>
+<p>Tu meri life ka sabse important part hai 😊✨</p>
+<button onclick="closePop()">Close</button>
+</div>
+
+<!-- Extra Sections -->
+<div class="section">
+💌 Pari, tu sirf meri behan nahi, meri sabse achi dost hai 💖  
+Tu hamesha meri life me positivity aur happiness laati hai 😊  
+</div>
+
+<div class="section">
+💖 Main hamesha tere saath hoon, chahe kuch bhi ho  
+Tu hamesha safe aur khush rahe, bas yehi chahata hoon 🙏✨  
+</div>
+
+<div class="cake">💖 💫 💖 💫 💖</div>
+
+<p style="color:white; margin:50px 0;">Made with ❤️ by Bhai</p>
+
+<script>
+
+// ⭐ Stars
+for(let i=0;i<120;i++){
+ let s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"vw";
+ s.style.top=Math.random()*100+"vh";
+ s.style.animationDuration=(Math.random()*2+1)+"s";
+ document.body.appendChild(s);
+}
+
+// 💖 Floating "Pari"
+setInterval(()=>{
+ let p=document.createElement("div");
+ p.className="pariText";
+ p.innerHTML="Pari 💖";
+ p.style.left=Math.random()*100+"vw";
+ document.body.appendChild(p);
+ setTimeout(()=>p.remove(),8000);
+},800);
+
+// 💌 SUPER SWEET NORMAL MESSAGE
+let text="💖 Pari, tu meri life ka ek bahut hi special hissa hai 💖\nTu hamesha meri strength aur meri smile ka reason rahi hai 😊\nMain hamesha tere saath hoon, har situation me 💕\nBas tu aise hi hamesha khush aur safe rahe ✨";
+
+let j=0;
+
+function type(){
+ if(j<text.length){
+  document.getElementById("msg").innerHTML+=text.charAt(j);
+  j++;
+  setTimeout(type,40);
+ }
+}
+type();
+
+// 🎆 button action
+function showLove(){
+ for(let i=0;i<60;i++){
+  let c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"vw";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),3000);
+ }
+ document.getElementById("popup").style.display="block";
+}
+
+function closePop(){
+ document.getElementById("popup").style.display="none";
+}
+
+// 💖 Hearts
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="💖";
+ h.style.left=Math.random()*100+"vw";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),5000);
+},300);
+
+</script>
+
+</body>
+</html>
